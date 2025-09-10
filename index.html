@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diaz — Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- GSAP (for smooth, performant animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js" defer></script>
+</head>
+<body>
+
+  <!-- Canvas background for dynamic bubbles -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">Portfolio</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="menuToggle" class="menu-btn" aria-label="Toggle menu">☰</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home" aria-label="hero section">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            <span class="hi">Hi, I’m</span>
+            <span class="name">Diaz Ananda Priyanto 👋 </span>
+
+          </h1>
+          <p class="hero-sub">Web Design • Web Development Enthusiast • UI Designer</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#projects">See My Work</a>
+            <a class="btn ghost" href="#about">About Me</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- decorative SVG blob that we can animate -->
+          <svg class="blob" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#00c6ff"/>
+                <stop offset="100%" stop-color="#00ff87"/>
+              </linearGradient>
+              <filter id="f1" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="30" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <path id="blobPath" fill="url(#g1)" filter="url(#f1)"
+              d="M421.5,294Q385,338,342,351.5Q299,365,254.5,369.5Q210,374,170.5,349Q131,324,101.5,291Q72,258,78,207.5Q84,157,116,122.5Q148,88,193,72Q238,56,282,73.5Q326,91,371,112Q416,133,433,180Q450,227,421.5,294Z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about-inner">
+        <div class="about-photo">
+          <!-- replace src with your photo path -->
+          <img src="assets/img/aku2.jpg" alt="Foto Diaz" id="profilePic">
+        </div>
+        <div class="about-text">
+          <h2>About Me</h2>
+          <p>Hi, I’m Diaz, an aspiring Frontend Developer with a strong foundation in HTML, CSS, and JavaScript. I enjoy turning ideas into responsive and user-friendly websites. 
+            Besides coding, I’m also interested in UI/UX design and visual design, 
+            which helps me create interfaces that are not only functional but also visually appealing. My goal is to grow into a well rounded developer who can deliver impactful and user centered digital experiences.</p>
+
+          <div class="skills">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Figma</span>
+            <span class="skill">Adobe Ilustrator</span>
+            <span class="skill">Blender</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="projects-grid">
+        <article class="card project-card">
+          <div class="card-media" aria-hidden="true"></div>
+          <h3>Project One</h3>
+          <p class="muted">Web • UI/UX • Assignment</p>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-media" aria-hidden="true"></div>
+          <h3>Project Two</h3>
+          <p class="muted">AR • Experimental</p>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-media" aria-hidden="true"></div>
+          <h3>Project Three</h3>
+          <p class="muted">ML • Demo</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Reach me at <a href="mailto:diazananda88@gmail.com">diazananda88@gmail.com</a> — or find me on GitHub & LinkedIn.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <small>© 2025 Diaz • Keep creating ✨</small>
+  </footer>
+
+  <!-- Main script -->
+  <script src="script.js"></script>
+</body>
+</html>

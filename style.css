@@ -1,0 +1,118 @@
+:root{
+  --bg-1: #001219;
+  --bg-2: #003f3c;
+  --accent-a: #00c6ff;
+  --accent-b: #00ff87;
+  --muted: rgba(255,255,255,0.75);
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+  --radius: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(160deg,var(--bg-1),var(--bg-2));
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* canvas behind everything */
+#bgCanvas{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+/* site header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.04));
+}
+.nav{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 20px;
+}
+.brand{font-weight:700;letter-spacing:0.6px}
+.nav-links{list-style:none;display:flex;gap:18px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;transition:color .25s}
+.nav-links a:hover{color:var(--accent-b)}
+.menu-btn{display:none;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer}
+
+/* Hero layout */
+.hero{padding:80px 20px;max-width:1100px;margin:0 auto}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+.hero-title{font-size:clamp(28px,6vw,52px);line-height:1.2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero-title .name{color:var(--accent-a);font-weight:800}
+.hero-sub{color:var(--muted);margin-top:12px;font-size:1.05rem}
+.hero-cta{margin-top:20px;display:flex;gap:12px;align-items:center}
+.btn{padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-block}
+.btn.primary{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#001219;box-shadow:0 6px 22px rgba(0,0,0,0.4)}
+.btn.ghost{border:1px solid rgba(255,255,255,0.08);color:var(--muted);background:transparent}
+
+/* Blob SVG */
+.blob{width:100%;height:100%;max-width:420px;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,0.5))}
+
+/* About */
+.about{padding:64px 20px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+.about-inner{max-width:1100px;margin:0 auto;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.about-photo img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:4px solid rgba(0,255,135,0.18);box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.about-text{flex:1;min-width:260px}
+.about-text h2{font-size:1.6rem;margin-bottom:8px}
+.about-text p{color:var(--muted);line-height:1.6}
+.skills{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.skill{background:var(--glass);padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:.9rem}
+
+/* Projects */
+.projects{padding:64px 20px}
+.section-title{text-align:center;font-size:1.6rem;margin-bottom:26px}
+.projects-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:18px;border-radius:var(--radius);backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(0,0,0,0.45);transition:transform .35s, box-shadow .35s}
+.project-card{cursor:pointer}
+.project-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+.card-media{height:120px;border-radius:10px;background:linear-gradient(135deg,#012a36,#004a42);margin-bottom:12px;box-shadow:inset 0 -10px 30px rgba(0,0,0,0.35)}
+
+/* Contact & Footer */
+.contact{padding:48px 20px;text-align:center}
+.site-footer{text-align:center;padding:20px 10px;color:var(--muted);background:transparent}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr 320px}
+  .projects-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .nav-links{
+    display:none;
+    flex-direction:column;
+    gap:20px;
+    background:rgba(0,0,0,0.9);
+    position:absolute;
+    top:60px;
+    right:20px;
+    padding:20px;
+    border-radius:14px
+  }
+  .nav-links.show{display:flex}
+  .menu-btn{display:block}
+
+  .hero-inner{grid-template-columns:1fr;gap:28px}
+  .hero-right{order:-1}
+  
+  .projects-grid{grid-template-columns:1fr}
+  
+  .about-inner{flex-direction:column;align-items:center;text-align:center}
+  .about-text{order:2}
+  .about-photo{order:1}
+}
